@@ -8,7 +8,7 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "app.capgo.audiorecorder"
+    namespace = "app.capgo.audiorecorder.example"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "app.capgo.audiorecorder"
@@ -25,6 +25,7 @@ android {
     buildTypes {
         release {
             minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
