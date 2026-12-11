@@ -25,7 +25,7 @@ import java.util.UUID;
 )
 public class CapacitorAudioRecorderPlugin extends com.getcapacitor.Plugin {
 
-    private final String pluginVersion = "9.0.0";
+    private final String pluginVersion = "9.0.1";
 
     private enum RecordingStatus {
         INACTIVE,
