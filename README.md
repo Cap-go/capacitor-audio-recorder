@@ -120,8 +120,6 @@ The plugin does not automatically put your app into a background-safe mode, you 
 
 On Android, recordings are saved as `recording-yyyyMMdd-HHmmss-<uuid>.m4a` or `.aac`, matching the `format` you passed to `startRecording`. The UUID means two recordings started in the same second do not overwrite each other. Earlier versions used `recording-yyyyMMdd-HHmmss.m4a` (no UUID, always `.m4a`).
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -130,6 +128,8 @@ On Android, recordings are saved as `recording-yyyyMMdd-HHmmss-<uuid>.m4a` or `.
 - [`@capgo/capacitor-native-audio`](https://github.com/Cap-go/capacitor-native-audio) ([docs](https://capgo.app/docs/plugins/native-audio/)) — Native audio recording (start/pause/resume/stop, amplitude metering) across iOS, Android, and Web. Recording counterpart to `capacitor-native-audio` playback.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 
