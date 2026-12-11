@@ -122,6 +122,15 @@ On Android, recordings are saved as `recording-yyyyMMdd-HHmmss-<uuid>.m4a` or `.
 
 ## API
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Related & complementary Capgo plugins
+
+- [`@capgo/capacitor-native-audio`](https://github.com/Cap-go/capacitor-native-audio) ([docs](https://capgo.app/docs/plugins/native-audio/)) — Native audio recording (start/pause/resume/stop, amplitude metering) across iOS, Android, and Web. Recording counterpart to `capacitor-native-audio` playback.
+
+<!-- capgo-related-plugins:end -->
+
 <docgen-index>
 
 * [`startRecording(...)`](#startrecording)
