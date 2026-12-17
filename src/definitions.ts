@@ -25,7 +25,7 @@ export interface GetCurrentAmplitudeResult {
    * represents silence and `1` represents the maximum level the platform can
    * report. The value is `0` when no recording is active.
    *
-   * Note: the source signal differs between platforms — Android reports the
+   * Note: the source signal differs between platforms: Android reports the
    * peak sample amplitude since the last call, iOS reports the average power
    * in dB converted to linear, and Web reports the RMS of the latest frame.
    * Consumers that need cross-platform parity may want to apply a
@@ -340,7 +340,7 @@ export interface CapacitorAudioRecorderPlugin {
    *
    * Intended for driving live visualizations such as VU meters or waveforms
    * while recording. Returns `0` when no recording is active. Designed for
-   * UI-rate polling — a 60–100 ms interval is a good starting point for a
+   * UI-rate polling: a 60 to 100 ms interval is a good starting point for a
    * waveform. Avoid calling it in a tight loop; each call crosses the
    * JS/native bridge.
    *
