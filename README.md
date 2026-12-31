@@ -1,6 +1,10 @@
-# @capgo/capacitor-audio-recorder
+# Capacitor Audio Recorder Plugin: Record Audio on iOS, Android and Web
+
+<a id="capgocapacitor-audio-recorder"></a>
 
 Record audio from the microphone on iOS, Android and the web with one Capacitor API. Pause, resume, read the input level and save the clip when you are done. On Android and iOS, `format: 'aac'` keeps the recording playable even if the app crashes before a clean stop; Web ignores `format`. See the [crash-safe recording guide](https://capgo.app/docs/plugins/audio-recorder/getting-started/#crash-safe-recording-format-aac).
+
+`@capgo/capacitor-audio-recorder` is a Capacitor plugin for iOS, Android and Web, usable in Ionic and plain Capacitor apps. It records from the microphone with AVFoundation on iOS, `MediaRecorder` on Android and the browser recorder on the web, for voice memos, voice messages and other audio capture.
 
 <a href="https://capgo.app/?ref=plugin_audio_recorder"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-audio-recorder" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -52,9 +56,11 @@ Perfect for voice memo apps, audio messaging, podcast recording, and any app nee
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/audio-recorder/
+Read the full [Capacitor Audio Recorder plugin documentation](https://capgo.app/docs/plugins/audio-recorder/) on the Capgo docs, or start with the [Capacitor Audio Recorder getting started guide](https://capgo.app/docs/plugins/audio-recorder/getting-started/).
 
-## Compatibility
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -66,20 +72,11 @@ The most complete doc is available here: https://capgo.app/docs/plugins/audio-re
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
+Upgrading an existing app from v8? Read [Migrating from v8 to v9](#migrating-from-v8-to-v9) before you run the install command, because v9 needs Capacitor 9 installed in the same step.
 
-v9 of `@capgo/capacitor-audio-recorder` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+<a id="install"></a>
 
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-audio-recorder@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
-
-## Install
+## Install the Capacitor Audio Recorder plugin
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -100,7 +97,9 @@ npm install @capgo/capacitor-audio-recorder
 npx cap sync
 ```
 
-## Background recording
+<a id="background-recording"></a>
+
+## Background audio recording on iOS and Android
 
 The plugin does not automatically put your app into a background-safe mode, you need to configure each platform so the process is allowed to keep running while the screen is locked.
 
@@ -120,6 +119,19 @@ The plugin does not automatically put your app into a background-safe mode, you 
 
 On Android, recordings are saved as `recording-yyyyMMdd-HHmmss-<uuid>.m4a` or `.aac`, matching the `format` you passed to `startRecording`. The UUID means two recordings started in the same second do not overwrite each other. Earlier versions used `recording-yyyyMMdd-HHmmss.m4a` (no UUID, always `.m4a`).
 
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-audio-recorder` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-audio-recorder@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -129,7 +141,9 @@ On Android, recordings are saved as `recording-yyyyMMdd-HHmmss-<uuid>.m4a` or `.
 
 <!-- capgo-related-plugins:end -->
 
-## API
+<a id="api"></a>
+
+## Capacitor Audio Recorder plugin API
 
 <docgen-index>
 
@@ -279,7 +293,7 @@ number in the `[0, 1]` range.
 
 Intended for driving live visualizations such as VU meters or waveforms
 while recording. Returns `0` when no recording is active. Designed for
-UI-rate polling — a 60–100 ms interval is a good starting point for a
+UI-rate polling: a 60 to 100 ms interval is a good starting point for a
 waveform. Avoid calling it in a tight loop; each call crosses the
 JS/native bridge.
 
@@ -500,7 +514,7 @@ Result returned by {@link CapacitorAudioRecorderPlugin.getCurrentAmplitude}.
 
 | Prop        | Type                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Since |
 | ----------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| **`value`** | <code>number</code> | The current input amplitude normalized to the `[0, 1]` range, where `0` represents silence and `1` represents the maximum level the platform can report. The value is `0` when no recording is active. Note: the source signal differs between platforms — Android reports the peak sample amplitude since the last call, iOS reports the average power in dB converted to linear, and Web reports the RMS of the latest frame. Consumers that need cross-platform parity may want to apply a per-platform scaling curve. | 8.1.0 |
+| **`value`** | <code>number</code> | The current input amplitude normalized to the `[0, 1]` range, where `0` represents silence and `1` represents the maximum level the platform can report. The value is `0` when no recording is active. Note: the source signal differs between platforms: Android reports the peak sample amplitude since the last call, iOS reports the average power in dB converted to linear, and Web reports the RMS of the latest frame. Consumers that need cross-platform parity may want to apply a per-platform scaling curve. | 8.1.0 |
 
 
 #### PermissionStatus
